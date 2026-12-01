@@ -15,14 +15,13 @@ import javax.imageio.ImageIO;
 import businessLogic.BLFacade;
 import configuration.UtilDate;
 import domain.Sale;
-import jakarta.enterprise.context.RequestScoped;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Named;
 
 @Named("querySales")
 @SessionScoped
 public class QuerySalesBean implements Serializable{
-    private static final long serialVersionUID = 1L;
+	private static final long serialVersionUID = 1L;
 
 	BLFacade facadeBL;
 
@@ -33,12 +32,12 @@ public class QuerySalesBean implements Serializable{
 	private String irudia;
 	private List<String> egoerak = new ArrayList<String>(Arrays.asList("Berria","Oso Ona","Egokia","Oso zaharra"));
 
-	
-	
+
+
 	public QuerySalesBean() {
 		facadeBL = FacadeBean.getBusinessLogic();
 	}
-	
+
 
 	public void search() {
 		Date today = UtilDate.trim(new Date());
@@ -52,48 +51,48 @@ public class QuerySalesBean implements Serializable{
 	public List<Sale> getSales() { return sales; }
 
 	public boolean isSearched() { return searched; }
-	
+
 	public void setSelected(Sale sale) {
 		this.selected = sale;
 	}
-	
+
 	public Sale getSelected() {
 		return this.selected;
 	}
-	
+
 	public String getIrudia() { return irudia; }
-	
+
 	public String getSelectedEgoera() {
-	    if (selected == null) return "";
-	    int status = selected.getStatus();
-	    if (status < 0 || status >= egoerak.size()) return "";
-	    return egoerak.get(status);
+		if (selected == null) return "";
+		int status = selected.getStatus();
+		if (status < 0 || status >= egoerak.size()) return "";
+		return egoerak.get(status);
 	}
-	
+
 	public String ikusi(Sale sale) {
 		this.selected=sale;
 		this.irudia=kargatuIrudia(sale);
 		System.out.println(sale.getFile());
 		return "ShowSale";
 	}
-	
+
 	private String kargatuIrudia(Sale s) {
 		try {
 			String file = s.getFile();
-	        System.out.println("kargatuIrudia: file = " + file);
+			System.out.println("kargatuIrudia: file = " + file);
 			if (file == null || file.isEmpty()) return null;
 
 			Image img = facadeBL.downloadImage(file);
-	        System.out.println("kargatuIrudia: img = " + img);
+			System.out.println("kargatuIrudia: img = " + img);
 			if (img == null) return null;
 
 			BufferedImage bimg = (BufferedImage) img;
-	        System.out.println("kargatuIrudia: " + bimg.getWidth() + "x" + bimg.getHeight()
-            + " tipo=" + bimg.getType());
-	        
+			System.out.println("kargatuIrudia: " + bimg.getWidth() + "x" + bimg.getHeight()
+			+ " tipo=" + bimg.getType());
+
 			ByteArrayOutputStream baos = new ByteArrayOutputStream();
 			ImageIO.write(bimg, "png", baos);
-	        boolean ok = ImageIO.write(bimg, "png", baos);
+			boolean ok = ImageIO.write(bimg, "png", baos);
 			System.out.println("kargatuIrudia: write=" + ok + " bytes=" + baos.size());
 
 			return "data:image/png;base64," + Base64.getEncoder().encodeToString(baos.toByteArray());
@@ -102,7 +101,6 @@ public class QuerySalesBean implements Serializable{
 			return null;
 		}
 	}
-	
+
 }
 
- 

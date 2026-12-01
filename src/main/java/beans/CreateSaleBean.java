@@ -10,19 +10,14 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
-
-import org.primefaces.model.file.UploadedFile;
-
 import jakarta.servlet.http.Part;
-
 import businessLogic.BLFacade;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
-import gui.Utils;
-import jakarta.enterprise.context.RequestScoped;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Named;
+
 
 @Named("createSale")
 @SessionScoped
