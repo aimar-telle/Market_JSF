@@ -1,0 +1,55 @@
+/* ===== Market26 - estilo general ===== */
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+    color: #2c3e50;
+}
+
+form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    padding: 40px 48px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    text-align: center;
+    max-width: 90vw;
+}
+
+form h1 {
+    flex-basis: 100%;
+    margin: 0 0 16px 0;
+    font-size: 2.4rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #34495e;
+}
+
+form input[type="submit"],
+form button {
+    min-width: 180px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: #3a7bd5;
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(58, 123, 213, 0.3);
+}
