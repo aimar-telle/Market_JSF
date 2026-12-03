@@ -4,23 +4,16 @@ import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.ResourceBundle;
 
 import javax.imageio.ImageIO;
 import jakarta.persistence.EntityManager;
-import jakarta.persistence.EntityManagerFactory;
-import jakarta.persistence.Persistence;
 import jakarta.persistence.TypedQuery;
 
 import configuration.UtilDate;
 import domain.Seller;
 import domain.Sale;
-import exceptions.FileNotUploadedException;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
@@ -63,7 +56,11 @@ public class DataAccess  {
 			Seller seller1=new Seller("seller1@gmail.com","Aitor Fernandez");
 			Seller seller2=new Seller("seller22@gmail.com","Ane Gaztañaga");
 			Seller seller3=new Seller("seller3@gmail.com","Test Seller");
-
+			
+			seller1.setPassword("123");
+			seller2.setPassword("123");
+			seller3.setPassword("123");
+			
 
 			//Create products
 			Date today = UtilDate.trim(new Date());
@@ -164,13 +161,13 @@ public class DataAccess  {
 
 			TypedQuery<Sale> query = em.createQuery("SELECT s FROM Sale s WHERE s.title LIKE ?1",Sale.class);   
 			query.setParameter(1, "%"+desc+"%");
-			
+
 			return query.getResultList();
-			
+
 		} finally{
 			em.close();
 		}
-		
+
 	}
 
 	/**
@@ -181,17 +178,17 @@ public class DataAccess  {
 	 */
 	public List<Sale> getPublishedSales(String desc, Date pubDate) {
 		System.out.println(">> DataAccess: getPublishedSales=> desc= " + desc);
-		
+
 		EntityManager em = JPAUtil.getEntityManager();
-		
+
 		try {
-			
+
 			TypedQuery<Sale> query = em.createQuery("SELECT s FROM Sale s WHERE s.title LIKE ?1 AND s.pubDate <= ?2", Sale.class);
 			query.setParameter(1, "%" + desc + "%");
 			query.setParameter(2, pubDate);
-			
+
 			return query.getResultList();
-			
+
 		} finally {
 			em.close();
 		}
@@ -221,8 +218,22 @@ public class DataAccess  {
 	}
 
 
-	public void open(){}
+	public Seller login(String mail, String pass) {
 
-	public void close(){}
+		EntityManager em = JPAUtil.getEntityManager();
+
+		TypedQuery<Seller> query = em.createQuery(
+				"SELECT u FROM Seller u WHERE u.email = ?1 AND u.password = ?2",
+				Seller.class
+				);
+		query.setParameter(1, mail);
+		query.setParameter(2, pass);
+		
+		return query.getResultList().isEmpty() ? null : query.getResultList().get(0);
+	}
+
+
+
+
 
 }

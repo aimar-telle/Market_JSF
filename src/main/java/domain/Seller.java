@@ -18,7 +18,8 @@ public class Seller implements Serializable {
 	private static final long serialVersionUID = 1L;
 	@Id 
 	private String email;
-	private String name; 
+	private String name;
+	private String password;
     @OneToMany(mappedBy = "seller", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
 	private List<Sale> sales=new ArrayList<Sale>();
 
@@ -48,9 +49,14 @@ public class Seller implements Serializable {
 		this.name = name;
 	}
 	
+	public String getPassword() {
+		return password;
+	}
 
-	
-	
+	public void setPassword(String password) {
+		this.password = password;
+	}
+
 	public String toString(){
 		return email+";"+name+sales;
 	}

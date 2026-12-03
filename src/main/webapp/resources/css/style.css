@@ -53,3 +53,36 @@ form button {
     border-radius: 8px;
     box-shadow: 0 4px 10px rgba(58, 123, 213, 0.3);
 }
+
+.kaixo {
+    flex-basis: 100%;
+    margin: 0 0 24px 0;
+    font-size: 1.5em;
+    text-align: center;
+}
+
+form input[type="text"],
+form input[type="password"] {
+    flex-basis: 100%;
+    padding: 12px 16px;
+    font-size: 1rem;
+    border: 1px solid #c5d3e8;
+    border-radius: 8px;
+    outline: none;
+}
+
+form input[type="text"]:focus,
+form input[type="password"]:focus {
+    border-color: #3a7bd5;
+    box-shadow: 0 0 0 3px rgba(58, 123, 213, 0.2);
+}
+
+.errorea {
+    flex-basis: 100%;
+    color: #c0392b;
+    font-size: 0.9rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+

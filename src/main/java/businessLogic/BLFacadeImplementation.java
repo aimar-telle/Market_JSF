@@ -6,7 +6,7 @@ import java.util.List;
 
 import dataAccess.DataAccess;
 import domain.Sale;
-import exceptions.FileNotUploadedException;
+import domain.Seller;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
@@ -41,9 +41,7 @@ public class BLFacadeImplementation  implements BLFacade {
 	 * {@inheritDoc}
 	 */
 	public Sale createSale(String title, String description,int status, float price, Date pubDate, String sellerEmail, File file) throws  ParamNullException, MustBeLaterThanTodayException, SaleAlreadyExistException {
-		dbManager.open();
 		Sale product=dbManager.createSale(title, description, status, price, pubDate, sellerEmail, file);		
-		dbManager.close();
 		return product;
 	};
 
@@ -51,9 +49,7 @@ public class BLFacadeImplementation  implements BLFacade {
 	 * {@inheritDoc}
 	 */
 	public List<Sale> getSales(String desc){
-		dbManager.open();
 		List<Sale>  rides=dbManager.getSales(desc);
-		dbManager.close();
 		return rides;
 	}
 
@@ -61,9 +57,7 @@ public class BLFacadeImplementation  implements BLFacade {
 	 * {@inheritDoc}
 	 */
 	public List<Sale> getPublishedSales(String desc, Date pubDate) {
-		dbManager.open();
 		List<Sale>  rides=dbManager.getPublishedSales(desc,pubDate);
-		dbManager.close();
 		return rides;
 	}
 	/**
@@ -74,20 +68,12 @@ public class BLFacadeImplementation  implements BLFacade {
 	}
 
 
-	public void close() {
-		DataAccess dB4oManager=new DataAccess();
-		dB4oManager.close();
-
-	}
-
 	/**
 	 * {@inheritDoc}
 	 */
 
 	public void initializeBD(){
-		dbManager.open();
 		dbManager.initializeDB();
-		dbManager.close();
 	}
 	/**
 	 * {@inheritDoc}
@@ -100,6 +86,10 @@ public class BLFacadeImplementation  implements BLFacade {
 			e.printStackTrace();
 		}
 		return null;
+	}
+	
+	public Seller login(String mail, String pass) {
+		return dbManager.login(mail,pass);
 	}
 
 

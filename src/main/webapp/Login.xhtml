@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core" xmlns:p="primefaces"
+	xmlns:ui="jakarta.faces.facelets"
+		xmlns:pt="jakarta.faces.passthrough">
+	
+
+<f:view>
+	<h:head>
+		<title>Market26 - Saioa hasi</title>
+		<h:outputStylesheet library="css" name="style.css" />
+	</h:head>
+	<h:body>
+		<h:form>
+			<h1>Saioa hasi</h1>
+			
+			<h:messages globalOnly="true" styleClass="errorea" />
+
+			<h:inputText id="email" value="#{login.email}" required="true"
+				requiredMessage="Emaila beharrezkoa da" pt:placeholder="Emaila" />
+			<h:message for="email" styleClass="errorea" />
+
+			<h:inputSecret id="password" value="#{login.password}" required="true"
+				requiredMessage="Pasahitza beharrezkoa da" pt:placeholder="Pasahitza" />
+			<h:message for="password" styleClass="errorea" />
+
+			<h:commandButton value="Saioa hasi" action="#{login.login}" />
+			<h:commandButton value="Atzera" action="Hasiera"
+				immediate="true" />
+			
+		</h:form>
+	</h:body>
+</f:view>
+</html>
