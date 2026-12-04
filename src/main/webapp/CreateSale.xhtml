@@ -5,35 +5,36 @@
 <f:view>
 	<h:head>
 		<title>Create Sale</title>
+		<h:outputStylesheet library="css" name="style.css" />
 	</h:head>
 	<h:body>
-		<h1>Create sale</h1>
-
 		<h:form id="createForm" enctype="multipart/form-data">
-			<table>
+			<h1>Create sale</h1>
+
+			<table class="eremua">
 				<tr>
 					<td>Izenburua:</td>
 					<td><h:inputText id="izenburua"
 							value="#{createSale.izenburua}" required="true"
 							requiredMessage="Izenburua beharrezkoa da">
 							<f:validateLength minimum="3" maximum="50" />
-							<p:ajax event="blur" update="izenburuaMsg" />
-						</h:inputText> <p:message id="izenburuaMsg" for="izenburua" /></td>
+							<f:ajax event="blur" render="izenburuaMsg" />
+						</h:inputText> <h:message id="izenburuaMsg" for="izenburua" styleClass="errorea" /></td>
 				</tr>
 				<tr>
 					<td>Deskripzioa:</td>
-					<td><h:inputTextarea id="deskribapena" rows="5" cols="30"
+					<td><h:inputTextarea id="deskribapena" rows="4"
 							value="#{createSale.deskribapena}" /></td>
 				</tr>
 				<tr>
 					<td>Prezioa:</td>
-					<td><h:inputText id="prezioa" size="8"
-							value="#{createSale.prezioa}" required="true"
-							requiredMessage="Prezioa beharrezkoa da"
-							converterMessage="Zenbaki bat sartu">
+					<td><h:inputText id="prezioa" value="#{createSale.prezioa}"
+							required="true" requiredMessage="Prezioa beharrezkoa da"
+							converterMessage="Zenbaki bat sartu"
+							validatorMessage="Prezioak 0,01 baino handiagoa izan behar du">
 							<f:validateDoubleRange minimum="0.01" />
-							<p:ajax event="blur" update="prezioaMsg" />
-						</h:inputText> <p:message id="prezioaMsg" for="prezioa" /></td>
+							<f:ajax event="blur" render="prezioaMsg" />
+						</h:inputText> <h:message id="prezioaMsg" for="prezioa" styleClass="errorea" /></td>
 				</tr>
 				<tr>
 					<td>Argazkia:</td>
@@ -50,18 +51,19 @@
 					<td><p:datePicker id="data" value="#{createSale.data}"
 							validator="#{createSale.validateData}">
 							<p:ajax event="dateSelect" update="dataMsg" />
-						</p:datePicker> <p:message id="dataMsg" for="data" /></td>
+						</p:datePicker> <h:message id="dataMsg" for="data" styleClass="errorea" /></td>
 				</tr>
 			</table>
-			<p>
+
+			<h:panelGroup layout="block" styleClass="botoiak">
 				<h:commandButton value="Sortu Eskaintza"
 					action="#{createSale.sortuEskaintza}" />
 				<h:commandButton value="Itxi" action="#{createSale.itxi}"
 					immediate="true" />
-			</p>
-			<h:messages id="mezuak" style="color:blue" />
-		</h:form>
+			</h:panelGroup>
 
+			<h:messages globalOnly="true" styleClass="mezuak" />
+		</h:form>
 	</h:body>
 </f:view>
 </html>

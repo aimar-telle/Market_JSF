@@ -5,57 +5,60 @@
 <f:view>
 	<h:head>
 		<title>Show Sale</title>
-		
+		<h:outputStylesheet library="css" name="style.css" />
 	</h:head>
 	<h:body>
-		<h1>Sale details</h1>
-
-		<h:panelGroup rendered="#{querySales.selected != null}">
-			<table>
-				<tr>
-					<td>Izenburua:</td>
-					<td><h:outputText value="#{querySales.selected.title}" /></td>
-				</tr>
-				<tr>
-					<td>Deskripzioa:</td>
-					<td><h:outputText value="#{querySales.selected.description}" /></td>
-				</tr>
-				<tr>
-					<td>Egoera:</td>
-					<td><h:outputText value="#{querySales.selectedEgoera}" /></td>
-				</tr>
-				<tr>
-					<td>Prezioa:</td>
-					<td><h:outputText value="#{querySales.selected.price}" /></td>
-				</tr>
-				<tr>
-					<td>Data:</td>
-					<td><h:outputText
-							value="#{querySales.selected.publicationDate}">
-							<f:convertDateTime pattern="dd-MM-yyyy" timeZone="Europe/Madrid"/>
-						</h:outputText></td>
-				</tr>
-				<tr>
-					<td>Saltzailea:</td>
-					<td><h:outputText value="#{querySales.selected.seller.name}" /></td>
-				</tr>
-				<tr>
-					<td>Argazkia:</td>
-					<td><ui:fragment rendered="#{not empty querySales.irudia}">
-							<img src="#{querySales.irudia}" width="200" alt="Argazkia" />
-						</ui:fragment> <h:outputText value="Ez dago irudirik" style="color:gray"
-							rendered="#{empty querySales.irudia}" /></td>
-				</tr>
-
-			</table>
-		</h:panelGroup>
-
-		<h:outputText value="No sale selected"
-			rendered="#{querySales.selected == null}" />
-
-
 		<h:form>
-			<h:commandButton value="Atzera" action="QuerySales" immediate="true" />
+			<h1>Produktuaren xehetasunak</h1>
+
+			<h:panelGroup layout="block" styleClass="xehetasunak"
+				rendered="#{querySales.selected != null}">
+				<table>
+					<tr>
+						<td>Izenburua:</td>
+						<td><h:outputText value="#{querySales.selected.title}" /></td>
+					</tr>
+					<tr>
+						<td>Deskripzioa:</td>
+						<td><h:outputText value="#{querySales.selected.description}" /></td>
+					</tr>
+					<tr>
+						<td>Egoera:</td>
+						<td><h:outputText value="#{querySales.selectedEgoera}" /></td>
+					</tr>
+					<tr>
+						<td>Prezioa:</td>
+						<td><h:outputText value="#{querySales.selected.price}" /></td>
+					</tr>
+					<tr>
+						<td>Data:</td>
+						<td><h:outputText
+								value="#{querySales.selected.publicationDate}">
+								<f:convertDateTime pattern="dd-MM-yyyy" timeZone="Europe/Madrid" />
+							</h:outputText></td>
+					</tr>
+					<tr>
+						<td>Saltzailea:</td>
+						<td><h:outputText value="#{querySales.selected.seller.name}" /></td>
+					</tr>
+					<tr>
+						<td>Argazkia:</td>
+						<td><ui:fragment rendered="#{not empty querySales.irudia}">
+								<img src="#{querySales.irudia}" alt="Argazkia" />
+							</ui:fragment> <h:outputText value="Ez dago irudirik" styleClass="isila"
+								rendered="#{empty querySales.irudia}" /></td>
+					</tr>
+				</table>
+			</h:panelGroup>
+			<h:panelGroup>
+
+				<h:outputText value="No sale selected" styleClass="azpititulua"
+					rendered="#{querySales.selected == null}" />
+
+				<h:commandButton value="Atzera"
+					action="query" immediate="true" />
+			</h:panelGroup>
+
 		</h:form>
 	</h:body>
 </f:view>

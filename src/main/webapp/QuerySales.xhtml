@@ -5,45 +5,53 @@
 <f:view>
 	<h:head>
 		<title>Query Sales</title>
-				<h:outputStylesheet library="css" name="style.css" />
-		
+		<h:outputStylesheet library="css" name="style.css" />
 	</h:head>
 	<h:body>
-		<h1>Query sales</h1>
-
 		<h:form id="searchForm">
-			<p:inputText id="searchText" value="#{querySales.searchText}" />
-			<p:commandButton value="Search" action="#{querySales.search}"
-				update="results" />
+			<h1>Produktuak bilatu</h1>
 
-			<h:panelGroup id="results" layout="block">
-				<h:outputText value="Products"
-					rendered="#{not querySales.searched or not empty querySales.sales}" />
-				<h:outputText value="No products found"
-					rendered="#{querySales.searched and empty querySales.sales}" />
-
-				<p:dataTable id="salesTable" value="#{querySales.sales}" var="sale"
-					rendered="#{not empty querySales.sales}">
-					<p:column headerText="Title">
-						<h:outputText value="#{sale.title}" />
-					</p:column>
-					<p:column headerText="Price">
-						<h:outputText value="#{sale.price}" />
-					</p:column>
-					<p:column headerText="Publication date">
-						<h:outputText value="#{sale.publicationDate}">
-							<f:convertDateTime pattern="dd-MM-yyyy" timeZone="Europe/Madrid"/>
-						</h:outputText>
-					</p:column>
-					<p:column headerText="Details">
-						<p:commandButton value="Ikusi" ajax="false"
-							action="#{querySales.ikusi(sale)}" />
-					</p:column>
-				</p:dataTable>
+			<h:panelGroup layout="block" styleClass="bilaketa">
+				<h:inputText id="searchText" value="#{querySales.searchText}" />
+				<h:commandButton value="Search" action="#{querySales.search}">
+					<f:ajax execute="@form" render="results" />
+				</h:commandButton>
 			</h:panelGroup>
 
-			<h:commandButton value="Atzera" action="Hasiera" immediate="true"
-				style="margin-top: 20px;" />
+			<h:panelGroup id="results" layout="block" styleClass="emaitzak">
+				<h:outputText value="Products" styleClass="azpititulua"
+					rendered="#{not querySales.searched or not empty querySales.sales}" />
+				<h:outputText value="No products found" styleClass="azpititulua"
+					rendered="#{querySales.searched and empty querySales.sales}" />
+
+				<h:dataTable id="salesTable" value="#{querySales.sales}" var="sale"
+					rendered="#{not empty querySales.sales}">
+					<h:column>
+						<f:facet name="header">Title</f:facet>
+						<h:outputText value="#{sale.title}" />
+					</h:column>
+					<h:column>
+						<f:facet name="header">Price</f:facet>
+						<h:outputText value="#{sale.price}" />
+					</h:column>
+					<h:column>
+						<f:facet name="header">Publication date</f:facet>
+						<h:outputText value="#{sale.publicationDate}">
+							<f:convertDateTime pattern="dd-MM-yyyy" timeZone="Europe/Madrid" />
+						</h:outputText>
+					</h:column>
+					<h:column>
+						<f:facet name="header">Details</f:facet>
+						<h:commandButton value="Ikusi" styleClass="txikia"
+							action="#{querySales.ikusi(sale)}" />
+					</h:column>
+				</h:dataTable>
+			</h:panelGroup>
+			
+			<h:panelGroup>
+			<h:commandButton value="Atzera" action="hasiera" immediate="true" />
+			</h:panelGroup>
+
 		</h:form>
 	</h:body>
 </f:view>

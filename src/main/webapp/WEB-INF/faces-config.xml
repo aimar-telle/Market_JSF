@@ -15,6 +15,15 @@ https://jakarta.ee/xml/ns/jakartaee/web-facesconfig_3_0.xsd"
 	</navigation-rule>
 	
 	<navigation-rule>
+		<from-view-id>/ShowSale.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>query</from-outcome>
+			<to-view-id>/QuerySales.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
 	<from-view-id>*</from-view-id>
 	<navigation-case>
 		<from-outcome>hasiera</from-outcome>
