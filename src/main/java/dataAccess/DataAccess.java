@@ -179,16 +179,17 @@ public class DataAccess  {
 	 * @param desc the text to search
 	 * @return collection of products that contain desc in a title
 	 */
-	public List<Sale> getPublishedSales(String desc, Date pubDate) {
+	public List<Sale> getPublishedSales(String desc, Date pubDate, String email) {
 		System.out.println(">> DataAccess: getPublishedSales=> desc= " + desc);
 
 		EntityManager em = JPAUtil.getEntityManager();
 
 		try {
 
-			TypedQuery<Sale> query = em.createQuery("SELECT s FROM Sale s WHERE s.title LIKE ?1 AND s.pubDate <= ?2", Sale.class);
+			TypedQuery<Sale> query = em.createQuery("SELECT s FROM Sale s WHERE s.title LIKE ?1 AND s.pubDate <= ?2 AND s.seller.email <> ?3", Sale.class);
 			query.setParameter(1, "%" + desc + "%");
 			query.setParameter(2, pubDate);
+			query.setParameter(3, email);
 
 			return query.getResultList();
 

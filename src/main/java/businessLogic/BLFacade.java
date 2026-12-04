@@ -50,7 +50,7 @@ public interface BLFacade  {
 	 * @param pubDate the date  of the publication date
 	 * @return collection of sales that contain desc and published before pubDate
 	 */
-	public List<Sale> getPublishedSales(String desc, Date pubDate);
+	public List<Sale> getPublishedSales(String desc, Date pubDate, String email);
 
 
 	/**

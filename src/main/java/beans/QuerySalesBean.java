@@ -15,7 +15,10 @@ import javax.imageio.ImageIO;
 import businessLogic.BLFacade;
 import configuration.UtilDate;
 import domain.Sale;
+import domain.Seller;
+import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
+import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 @Named("querySales")
@@ -25,6 +28,7 @@ public class QuerySalesBean implements Serializable{
 
 	BLFacade facadeBL;
 
+	@Inject private SesionBean sesion;
 	private String searchText = "";
 	private List<Sale> sales = new ArrayList<Sale>();
 	private Sale selected;
@@ -41,7 +45,14 @@ public class QuerySalesBean implements Serializable{
 
 	public void search() {
 		Date today = UtilDate.trim(new Date());
-		sales = facadeBL.getPublishedSales(searchText, today);
+		
+		Seller currentseller = sesion.getUser();
+		String useremail = "";
+		if (currentseller != null) {
+			useremail = currentseller.getEmail();
+		}
+		
+		sales = facadeBL.getPublishedSales(searchText, today, useremail);
 		searched = true;
 	}
 
