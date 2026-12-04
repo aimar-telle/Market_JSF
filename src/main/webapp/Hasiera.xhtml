@@ -11,7 +11,7 @@
 	<h:body>
 		<h:form>
 			<h1>Market26</h1>
-
+			
 			<h:panelGroup layout="block" styleClass="kaixo"
 				rendered="#{sesion.logued}">
 				<h:outputText value="Kaixo, #{sesion.user.name}!" />
@@ -26,7 +26,10 @@
 				action="CreateSale" />
 			<h:commandButton rendered="#{sesion.logued}" value="Logout"
 				action="#{sesion.logout}" />
+				
 
+			<h:messages globalOnly="true" layout="table" styleClass="mezuak" />				
+				
 		</h:form>
 	</h:body>
 </f:view>

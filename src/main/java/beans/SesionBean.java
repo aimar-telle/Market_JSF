@@ -4,6 +4,7 @@ import java.io.Serializable;
 
 import domain.Seller;
 import jakarta.enterprise.context.SessionScoped;
+import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
 
@@ -22,7 +23,10 @@ public class SesionBean implements Serializable {
 
     public String logout() {
         usr = null;
-        FacesContext.getCurrentInstance().getExternalContext().invalidateSession();
+        FacesContext ctx = FacesContext.getCurrentInstance();
+        ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "Saioa ondo itxi da", null));
+        ctx.getExternalContext().getFlash().setKeepMessages(true);
+        ctx.getExternalContext().invalidateSession();
         return "hasiera?faces-redirect=true";
     }
 }

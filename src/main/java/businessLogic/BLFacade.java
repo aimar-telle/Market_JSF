@@ -64,5 +64,8 @@ public interface BLFacade  {
 	
 	public Seller login(String mail, String pass);
 	
+	public Seller register(String mail, String pass, String name);
+
+	
 	
 }

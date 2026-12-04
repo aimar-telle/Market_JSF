@@ -1,17 +1,40 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
 	xmlns:f="jakarta.faces.core" xmlns:p="primefaces"
-	xmlns:ui="jakarta.faces.facelets">
+	xmlns:ui="jakarta.faces.facelets"
+	xmlns:pt="jakarta.faces.passthrough">
 
 <f:view>
 	<h:head>
-		<title>Register</title>
+		<title>Market26 - Erregistratu</title>
+		<h:outputStylesheet library="css" name="style.css" />
 	</h:head>
 	<h:body>
 		<h:form>
-			<h1>Register</h1>
+			<h1>Erregistratu</h1>
 
-			
+			<h:inputText id="email" value="#{register.email}" required="true"
+				requiredMessage="Emaila beharrezkoa da" pt:placeholder="Emaila">
+				<f:validateRegex pattern="^[^@\s]+@[^@\s]+\.[^@\s]+$" />
+			</h:inputText>
+			<h:message for="email" styleClass="errorea" />
+
+			<h:inputText id="izena" value="#{register.name}" required="true"
+				requiredMessage="Izena beharrezkoa da" pt:placeholder="Izena" />
+			<h:message for="izena" styleClass="errorea" />
+
+			<h:inputSecret id="password" value="#{register.password}" required="true"
+				requiredMessage="Pasahitza beharrezkoa da" pt:placeholder="Pasahitza" />
+			<h:message for="password" styleClass="errorea" />
+
+			<h:inputSecret id="password2" value="#{register.password2}" required="true"
+				requiredMessage="Pasahitza errepikatu behar duzu" pt:placeholder="Errepikatu pasahitza" />
+			<h:message for="password2" styleClass="errorea" />
+
+			<h:commandButton value="Erregistratu" action="#{register.register}" />
+			<h:commandButton value="Atzera" action="hasiera" immediate="true" />
+
+			<h:messages globalOnly="true" styleClass="mezuak" />
 		</h:form>
 	</h:body>
 </f:view>

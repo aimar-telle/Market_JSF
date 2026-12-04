@@ -47,7 +47,7 @@ public class LoginBean {
             return null;
         }
         sesion.setUser(s);
-        return "zuzena";
+        return "ok";
     }
 }
 	

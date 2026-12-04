@@ -16,6 +16,8 @@ import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
 import jakarta.enterprise.context.SessionScoped;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
 
 
@@ -67,8 +69,10 @@ public class CreateSaleBean implements Serializable {
 					);
 
 			garbitu();
-
-			return "Hasiera";
+			FacesContext ctx = FacesContext.getCurrentInstance();
+			ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO,"Eskaintza ondo sortu da", null));
+			ctx.getExternalContext().getFlash().setKeepMessages(true);
+			return "hasiera";
 
 		} catch (ParamNullException | MustBeLaterThanTodayException |
 				SaleAlreadyExistException e) {

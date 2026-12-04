@@ -8,19 +8,20 @@ https://jakarta.ee/xml/ns/jakartaee/web-facesconfig_3_0.xsd"
 	<navigation-rule>
 		<from-view-id>/Login.xhtml</from-view-id>
 		<navigation-case>
-			<from-outcome>zuzena</from-outcome>
+			<from-outcome>ok</from-outcome>
 			<to-view-id>/Hasiera.xhtml</to-view-id>
 			<redirect/>
 		</navigation-case>
 	</navigation-rule>
 	
 	<navigation-rule>
-		<from-view-id>/Hasiera.xhtml</from-view-id>
-		<navigation-case>
-			<from-outcome>error</from-outcome>
-			<to-view-id>/Hasiera.xhtml</to-view-id>
-		</navigation-case>
-	</navigation-rule>
+	<from-view-id>*</from-view-id>
+	<navigation-case>
+		<from-outcome>hasiera</from-outcome>
+		<to-view-id>/Hasiera.xhtml</to-view-id>
+		<redirect/>
+	</navigation-case>
+</navigation-rule>
 	
 
 </faces-config>

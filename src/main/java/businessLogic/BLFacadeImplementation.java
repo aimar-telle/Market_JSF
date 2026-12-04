@@ -92,6 +92,10 @@ public class BLFacadeImplementation  implements BLFacade {
 		return dbManager.login(mail,pass);
 	}
 
+	public Seller register(String mail, String pass, String name) {
+		return dbManager.register(mail,pass,name);
+	}
+
 
 }
 

@@ -8,6 +8,9 @@ import java.util.Date;
 import java.util.List;
 
 import javax.imageio.ImageIO;
+
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.TypedQuery;
 
@@ -231,6 +234,42 @@ public class DataAccess  {
 		
 		return query.getResultList().isEmpty() ? null : query.getResultList().get(0);
 	}
+	
+	public Seller register(String mail, String pass, String name) {
+		
+		EntityManager em = JPAUtil.getEntityManager();
+		Seller s = null;
+		
+		TypedQuery<Seller> query = em.createQuery("SELECT s FROM Seller s WHERE s.email = ?1", Seller.class);
+		query.setParameter(1, mail);
+		
+		if(!query.getResultList().isEmpty()) {
+			FacesContext.getCurrentInstance().addMessage(null,
+	                new FacesMessage(FacesMessage.SEVERITY_ERROR, "Mail honek badu kontu bat, egin login mesedez", null));
+	            return null;
+		}
+		try {
+			em.getTransaction().begin();
+			
+			s = new Seller(mail,name);
+			s.setPassword(pass);
+			em.persist(s);
+			
+			em.getTransaction().commit();
+		}catch (Exception e){
+			if (em.getTransaction().isActive())
+				em.getTransaction().rollback();
+			e.printStackTrace();
+			s = null;
+		} finally {
+			em.close();
+		}
+		return s;
+
+
+		
+	}
+
 
 
 

@@ -5,6 +5,7 @@
 <f:view>
 	<h:head>
 		<title>Query Sales</title>
+				<h:outputStylesheet library="css" name="style.css" />
 		
 	</h:head>
 	<h:body>
@@ -31,7 +32,7 @@
 					</p:column>
 					<p:column headerText="Publication date">
 						<h:outputText value="#{sale.publicationDate}">
-							<f:convertDateTime pattern="dd-MM-yyyy" />
+							<f:convertDateTime pattern="dd-MM-yyyy" timeZone="Europe/Madrid"/>
 						</h:outputText>
 					</p:column>
 					<p:column headerText="Details">
