@@ -19,6 +19,7 @@ import domain.Seller;
 import domain.Sale;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
+import exceptions.ReportAlreadyExistException;
 import exceptions.SaleAlreadyExistException;
 import util.JPAUtil;
 
@@ -267,12 +268,45 @@ public class DataAccess  {
 		}
 		return s;
 
-
-		
 	}
 
+	
+	public void reportSale(Integer saleNumber, String reporterEmail, String reason)
+			throws ReportAlreadyExistException {
 
+		EntityManager em = JPAUtil.getEntityManager();
+		try {
+			em.getTransaction().begin();
 
+			Sale sale = em.find(Sale.class, saleNumber);
+			Seller reporter = em.find(Seller.class, reporterEmail);
+
+			if (sale.isReportedBy(reporterEmail)) {
+				em.getTransaction().rollback();
+				throw new ReportAlreadyExistException("Dagoeneko salatu duzu eskaintza hau");
+			}
+
+			sale.addReport(reason, new Date(), reporter);
+
+			em.getTransaction().commit();
+		} catch (RuntimeException e) {
+			if (em.getTransaction().isActive())
+				em.getTransaction().rollback();
+			throw e;
+		} finally {
+			em.close();
+		}
+	}
+	
+	public int countReports(int saleNumber) {
+		EntityManager em = JPAUtil.getEntityManager();
+		try {
+			Sale sale = em.find(Sale.class, saleNumber);
+			return sale.getReports().size();
+		} finally {
+			em.close();
+		}
+	}
 
 
 

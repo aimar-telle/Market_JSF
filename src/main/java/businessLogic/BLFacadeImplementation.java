@@ -9,6 +9,7 @@ import domain.Sale;
 import domain.Seller;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
+import exceptions.ReportAlreadyExistException;
 import exceptions.SaleAlreadyExistException;
 
 import java.awt.image.BufferedImage;
@@ -94,6 +95,14 @@ public class BLFacadeImplementation  implements BLFacade {
 
 	public Seller register(String mail, String pass, String name) {
 		return dbManager.register(mail,pass,name);
+	}
+
+	public void reportSale(Integer saleNumber, String reporterEmail, String reason) throws ReportAlreadyExistException{
+		dbManager.reportSale(saleNumber, reporterEmail, reason);
+	}
+
+	public int countReports(int saleNumber) {
+		return dbManager.countReports(saleNumber);
 	}
 
 

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
 	xmlns:f="jakarta.faces.core" xmlns:p="primefaces"
-	xmlns:ui="jakarta.faces.facelets">
+	xmlns:ui="jakarta.faces.facelets" xmlns:pt="jakarta.faces.passthrough">
 <f:view>
 	<h:head>
 		<title>Show Sale</title>
@@ -10,6 +10,12 @@
 	<h:body>
 		<h:form>
 			<h1>Produktuaren xehetasunak</h1>
+
+			<h:panelGroup layout="block" styleClass="mezuak"
+				rendered="#{querySales.selected != null and querySales.reportCount >= 2}">
+				<h:outputText
+					value="Kontuz: eskaintza honek #{querySales.reportCount} salaketa ditu." />
+			</h:panelGroup>
 
 			<h:panelGroup layout="block" styleClass="xehetasunak"
 				rendered="#{querySales.selected != null}">
@@ -50,14 +56,31 @@
 					</tr>
 				</table>
 			</h:panelGroup>
+
+			<h:panelGroup layout="block" styleClass="xehetasunak salaketa"
+				rendered="#{querySales.selected != null and sesion.logued}">
+				<h:inputText id="arrazoia" value="#{querySales.reportReason}"
+					required="true"
+					requiredMessage="Salaketaren arrazoia idatzi behar da"
+					pt:placeholder="Salaketaren arrazoia" />
+			</h:panelGroup>
+			
+			<h:panelGroup>
+				<h:message for="arrazoia" styleClass="errorea" />
+			</h:panelGroup>
+
+			<h:commandButton value="Salatu" action="#{querySales.report}"
+				rendered="#{querySales.selected != null and sesion.logued}" />
+
 			<h:panelGroup>
 
 				<h:outputText value="No sale selected" styleClass="azpititulua"
 					rendered="#{querySales.selected == null}" />
 
-				<h:commandButton value="Atzera"
-					action="query" immediate="true" />
+				<h:commandButton value="Atzera" action="query" immediate="true" />
 			</h:panelGroup>
+
+			<h:messages globalOnly="true" styleClass="mezuak" />
 
 		</h:form>
 	</h:body>

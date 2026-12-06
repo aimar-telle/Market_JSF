@@ -16,8 +16,11 @@ import businessLogic.BLFacade;
 import configuration.UtilDate;
 import domain.Sale;
 import domain.Seller;
+import exceptions.ReportAlreadyExistException;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
@@ -35,8 +38,10 @@ public class QuerySalesBean implements Serializable{
 	private boolean searched = false;
 	private String irudia;
 	private List<String> egoerak = new ArrayList<String>(Arrays.asList("Berria","Oso Ona","Egokia","Oso zaharra"));
-
-
+	
+	private String reportReason;
+	private int reportCount;
+	
 
 	public QuerySalesBean() {
 		facadeBL = FacadeBean.getBusinessLogic();
@@ -70,6 +75,27 @@ public class QuerySalesBean implements Serializable{
 	public Sale getSelected() {
 		return this.selected;
 	}
+	
+
+	public String getReportReason() {
+		return reportReason;
+	}
+
+
+	public void setReportReason(String reportReason) {
+		this.reportReason = reportReason;
+	}
+
+
+	public int getReportCount() {
+		return reportCount;
+	}
+
+
+	public void setReportCount(int reportCount) {
+		this.reportCount = reportCount;
+	}
+
 
 	public String getIrudia() { return irudia; }
 
@@ -83,6 +109,7 @@ public class QuerySalesBean implements Serializable{
 	public String ikusi(Sale sale) {
 		this.selected=sale;
 		this.irudia=kargatuIrudia(sale);
+		reportCount = facadeBL.countReports(sale.getSaleNumber());
 		System.out.println(sale.getFile());
 		return "ShowSale";
 	}
@@ -112,6 +139,29 @@ public class QuerySalesBean implements Serializable{
 			return null;
 		}
 	}
+	
+	public String report() {
+		FacesContext ctx = FacesContext.getCurrentInstance();
+
+		if (!sesion.isLogued()) {
+			ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR,
+					"Saioa hasi behar duzu salatzeko", null));
+			return null;
+		}
+		try {
+			facadeBL.reportSale(selected.getSaleNumber(), sesion.getUser().getEmail(), reportReason);
+			ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO,
+					"Salaketa bidali da", null));
+		} catch (ReportAlreadyExistException e) {
+			ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR,
+					e.getMessage(), null));
+		}finally {
+			reportReason = null;
+		}
+		reportCount = facadeBL.countReports(selected.getSaleNumber());
+		return null;
+	}
+	
 
 }
 

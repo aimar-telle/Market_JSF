@@ -2,7 +2,9 @@ package domain;
 
 import java.awt.image.BufferedImage;
 import java.io.*;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 import javax.imageio.ImageIO;
 import jakarta.persistence.*;
@@ -25,7 +27,10 @@ public class Sale implements Serializable {
 	private String fileName;
 	
 	@ManyToOne
-	private Seller seller;  
+	private Seller seller; 
+	
+	@OneToMany(mappedBy = "sale", cascade = CascadeType.ALL)
+	private List<Report> reports = new ArrayList<>();
 	
 	public Sale(){
 		super();
@@ -211,12 +216,25 @@ public class Sale implements Serializable {
 	}
 	
 	
+	public List<Report> getReports() {
+		return reports;
+	}
+	
+	public Report addReport(String reason, Date date, Seller reporter) {
+		Report r = new Report(reason, date, reporter, this);
+		reports.add(r);
+		return r;
+	}
+	
+	public boolean isReportedBy(String email) {
+		for (Report r : reports) {
+			if (r.getReporter().getEmail().equals(email))
+				return true;
+		}
+		return false;
+	}
+	
 	public String toString(){
 		return saleNumber+";"+title+";"+price;  
 	}
-
-
-
-
-	
 }

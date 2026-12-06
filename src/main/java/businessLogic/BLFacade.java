@@ -9,6 +9,7 @@ import domain.Seller;
 import exceptions.FileNotUploadedException;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
+import exceptions.ReportAlreadyExistException;
 import exceptions.SaleAlreadyExistException;
 
 import java.awt.image.BufferedImage;
@@ -65,6 +66,12 @@ public interface BLFacade  {
 	public Seller login(String mail, String pass);
 	
 	public Seller register(String mail, String pass, String name);
+	
+	public void reportSale(Integer saleNumber, String reporterEmail, String reason)throws ReportAlreadyExistException;
+	
+	public int countReports(int saleNumber);
+
+
 
 	
 	
