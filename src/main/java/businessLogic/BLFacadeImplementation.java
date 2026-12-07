@@ -61,6 +61,13 @@ public class BLFacadeImplementation  implements BLFacade {
 		List<Sale>  rides=dbManager.getPublishedSales(desc,pubDate,email);
 		return rides;
 	}
+	
+	public List<Sale> getMySales(String desc, String email){
+		List<Sale>  rides=dbManager.getMySales(desc,email);
+		return rides;
+	}
+
+	
 	/**
 	 * {@inheritDoc}
 	 */

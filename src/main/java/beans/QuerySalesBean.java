@@ -42,6 +42,10 @@ public class QuerySalesBean implements Serializable{
 	private String reportReason;
 	private int reportCount;
 	
+	
+	private String atzera = "QuerySales?faces-redirect=true";
+
+	
 
 	public QuerySalesBean() {
 		facadeBL = FacadeBean.getBusinessLogic();
@@ -98,6 +102,12 @@ public class QuerySalesBean implements Serializable{
 
 
 	public String getIrudia() { return irudia; }
+	
+	public String getAtzera() { return atzera; }
+	
+	public String joanAtzera() { return atzera; }
+	
+	public void setAtzera(String atzera) { this.atzera = atzera; }
 
 	public String getSelectedEgoera() {
 		if (selected == null) return "";
@@ -107,11 +117,12 @@ public class QuerySalesBean implements Serializable{
 	}
 
 	public String ikusi(Sale sale) {
+		this.atzera = "QuerySales?faces-redirect=true";
 		this.selected=sale;
 		this.irudia=kargatuIrudia(sale);
 		reportCount = facadeBL.countReports(sale.getSaleNumber());
 		System.out.println(sale.getFile());
-		return "ShowSale";
+		return "ShowSale?faces-redirect=true";
 	}
 
 	private String kargatuIrudia(Sale s) {

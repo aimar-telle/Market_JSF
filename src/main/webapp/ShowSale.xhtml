@@ -58,26 +58,28 @@
 			</h:panelGroup>
 
 			<h:panelGroup layout="block" styleClass="xehetasunak salaketa"
-				rendered="#{querySales.selected != null and sesion.logued}">
+				rendered="#{querySales.selected != null and sesion.logued
+            and querySales.selected.seller.email != sesion.user.email}">
 				<h:inputText id="arrazoia" value="#{querySales.reportReason}"
 					required="true"
 					requiredMessage="Salaketaren arrazoia idatzi behar da"
 					pt:placeholder="Salaketaren arrazoia" />
 			</h:panelGroup>
-			
+
 			<h:panelGroup>
 				<h:message for="arrazoia" styleClass="errorea" />
 			</h:panelGroup>
 
 			<h:commandButton value="Salatu" action="#{querySales.report}"
-				rendered="#{querySales.selected != null and sesion.logued}" />
+				rendered="#{querySales.selected != null and sesion.logued
+            and querySales.selected.seller.email != sesion.user.email}" />
 
 			<h:panelGroup>
 
 				<h:outputText value="No sale selected" styleClass="azpititulua"
 					rendered="#{querySales.selected == null}" />
 
-				<h:commandButton value="Atzera" action="query" immediate="true" />
+				<h:commandButton value="Atzera" action="#{querySales.joanAtzera}" immediate="true" />
 			</h:panelGroup>
 
 			<h:messages globalOnly="true" styleClass="mezuak" />

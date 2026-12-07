@@ -11,7 +11,7 @@
 	<h:body>
 		<h:form>
 			<h1>Market26</h1>
-			
+
 			<h:panelGroup layout="block" styleClass="kaixo"
 				rendered="#{sesion.logued}">
 				<h:outputText value="Kaixo, #{sesion.user.name}!" />
@@ -22,14 +22,16 @@
 			<h:commandButton rendered="#{!sesion.logued}" value="Saioa hasi"
 				action="Login" />
 			<h:commandButton value="Ikusi ofertak" action="QuerySales" />
-			<h:commandButton rendered="#{sesion.logued}" value="Sortu sale bat"
+			<h:commandButton rendered="#{sesion.logued}" value="Sortu oferta bat"
 				action="CreateSale" />
+			<h:commandButton rendered="#{sesion.logued}" value="Nire ofertak"
+				action="MySales" />
 			<h:commandButton rendered="#{sesion.logued}" value="Logout"
 				action="#{sesion.logout}" />
-				
 
-			<h:messages globalOnly="true" layout="table" styleClass="mezuak" />				
-				
+
+			<h:messages globalOnly="true" layout="table" styleClass="mezuak" />
+
 		</h:form>
 	</h:body>
 </f:view>

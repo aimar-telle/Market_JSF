@@ -198,6 +198,25 @@ public class DataAccess  {
 			em.close();
 		}
 	}
+	
+	public List<Sale> getMySales(String desc, String email) {
+		System.out.println(">> DataAccess: getPublishedSales=> desc= " + desc);
+
+		EntityManager em = JPAUtil.getEntityManager();
+
+		try {
+
+			TypedQuery<Sale> query = em.createQuery("SELECT s FROM Sale s WHERE s.title LIKE ?1 AND s.seller.email = ?2", Sale.class);
+
+			query.setParameter(1, "%" + desc + "%");
+			query.setParameter(2, email);
+
+			return query.getResultList();
+
+		} finally {
+			em.close();
+		}
+	}
 
 
 	public BufferedImage getFile(String fileName) {

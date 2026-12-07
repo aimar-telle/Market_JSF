@@ -53,6 +53,8 @@ public interface BLFacade  {
 	 */
 	public List<Sale> getPublishedSales(String desc, Date pubDate, String email);
 
+	public List<Sale> getMySales(String desc, String email);
+	
 
 	/**
 	 * This method calls the data access to initialize the database with some sellers and products.
