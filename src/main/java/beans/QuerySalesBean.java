@@ -17,7 +17,6 @@ import configuration.UtilDate;
 import domain.Sale;
 import domain.Seller;
 import exceptions.ReportAlreadyExistException;
-import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;

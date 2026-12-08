@@ -111,7 +111,14 @@ public class BLFacadeImplementation  implements BLFacade {
 	public int countReports(int saleNumber) {
 		return dbManager.countReports(saleNumber);
 	}
-
+	
+	public long countReportsReceived(String email) {
+		return dbManager.countReportsReceived(email);
+	}
+	
+	public boolean changePassword(String email, String oldPassword, String newPassword) {
+		return dbManager.changePassword(email, oldPassword, newPassword);
+	}
 
 }
 

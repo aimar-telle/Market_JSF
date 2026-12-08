@@ -46,6 +46,16 @@ form h1 {
     color: #34495e;
 }
 
+form h2 {
+    flex-basis: 100%;
+    margin: 17px 0 0 0;
+     text-align: left;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #34495e;
+}
+
 
 form input[type="submit"],
 form button {
@@ -227,4 +237,19 @@ form td {
 
 .salaketa {
     margin-top: 24px;
+}
+
+.pasahitzak input[type="password"] {
+    display: block;       
+    width: 100%;
+    margin-top: 12px;     
+}
+
+.pasahitzak input[type="password"]:first-child {
+    margin-top: 0;
+}
+
+.pasahitzak .errorea {
+    display: block;
+    margin-top: 4px;
 }

@@ -73,7 +73,9 @@ public interface BLFacade  {
 	
 	public int countReports(int saleNumber);
 
-
+	public long countReportsReceived(String email);
+	
+	public boolean changePassword(String email, String oldPassword, String newPassword);
 
 	
 	

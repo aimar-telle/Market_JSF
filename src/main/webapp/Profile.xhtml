@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core" xmlns:p="primefaces"
+	xmlns:ui="jakarta.faces.facelets"
+	xmlns:pt="jakarta.faces.passthrough">
+
+<f:view>
+	<h:head>
+		<title>Market26 - My profile</title>
+		<h:outputStylesheet library="css" name="style.css" />
+	</h:head>
+	<h:body>
+	<h:form>
+		<h1>Nire profila</h1>
+
+		<h:panelGroup layout="block" styleClass="xehetasunak"
+			rendered="#{sesion.logued}">
+			<table>
+				<tr><td>Izena:</td><td><h:outputText value="#{profile.name}" /></td></tr>
+				<tr><td>Emaila:</td><td><h:outputText value="#{profile.email}" /></td></tr>
+				<tr><td>Salaketak:</td><td><h:outputText value="#{profile.reportCount}" /></td></tr>
+			</table>
+		</h:panelGroup>
+
+
+		<h2>Pasahitza aldatu:</h2>
+		
+		<h:panelGroup layout="block" styleClass="xehetasunak pasahitzak"
+			rendered="#{sesion.logued}">
+			<h:inputSecret id="old" value="#{profile.oldPassword}" required="true"
+				requiredMessage="Pasahitz zaharra beharrezkoa da" pt:placeholder="Pasahitz zaharra" />
+			<h:message for="old" styleClass="errorea" />
+			<h:inputSecret id="new1" value="#{profile.newPassword}" required="true"
+				requiredMessage="Pasahitz berria beharrezkoa da" pt:placeholder="Pasahitz berria" />
+			<h:message for="new1" styleClass="errorea" />
+			<h:inputSecret id="new2" value="#{profile.newPassword2}" required="true"
+				requiredMessage="Errepikatu pasahitz berria" pt:placeholder="Errepikatu pasahitz berria" />
+			<h:message for="new2" styleClass="errorea" />
+		</h:panelGroup>
+
+		<h:commandButton value="Pasahitza aldatu" action="#{profile.changePassword}"
+			rendered="#{sesion.logued}" />
+		<h:commandButton value="Atzera" action="Hasiera" immediate="true" />
+
+		<h:messages globalOnly="true" styleClass="mezuak" />
+	</h:form>
+</h:body>
+	
+	</f:view>
+</html>

@@ -326,6 +326,38 @@ public class DataAccess  {
 			em.close();
 		}
 	}
+	
+	public long countReportsReceived(String email) {
+		EntityManager em = JPAUtil.getEntityManager();
+		try {
+			return em.createQuery(
+					"SELECT COUNT(r) FROM Report r WHERE r.sale.seller.email = ?1", Long.class)
+					.setParameter(1, email).getSingleResult();
+		} finally {
+			em.close();
+		}
+	}
+
+	public boolean changePassword(String email, String oldPassword, String newPassword) {
+		EntityManager em = JPAUtil.getEntityManager();
+		try {
+			em.getTransaction().begin();
+			Seller seller = em.find(Seller.class, email);
+			if (seller == null || !seller.getPassword().equals(oldPassword)) {
+				em.getTransaction().rollback();
+				return false;
+			}
+			seller.setPassword(newPassword);
+			em.getTransaction().commit();
+			return true;
+		} catch (RuntimeException e) {
+			if (em.getTransaction().isActive())
+				em.getTransaction().rollback();
+			throw e;
+		} finally {
+			em.close();
+		}
+	}
 
 
 
