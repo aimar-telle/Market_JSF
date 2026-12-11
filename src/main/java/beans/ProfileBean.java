@@ -29,7 +29,7 @@ public class ProfileBean {
 		if (sesion.isLogued())
 			reportCount = facadeBL.countReportsReceived(sesion.getUser().getEmail());
 	}
-	
+
 	public String changePassword() {
 		FacesContext ctx = FacesContext.getCurrentInstance();
 		if (!newPassword.equals(newPassword2)) {
@@ -38,24 +38,22 @@ public class ProfileBean {
 			return null;
 		}
 		if (!facadeBL.changePassword(sesion.getUser().getEmail(), oldPassword, newPassword)) {
-			ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR,
-					"Pasahitz zaharra okerra da", null));
+			ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, "Pasahitz zaharra okerra da", null));
 			return null;
 		}
 		sesion.getUser().setPassword(newPassword); 
-		ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO,
-				"Pasahitza ondo aldatu da", null));
+		ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "Pasahitza ondo aldatu da", null));
 		return null;
 	}
-	
+
 	public long getReportCount() {
 		return reportCount;
 	}
-	
+
 	public String getName() { 
 		return sesion.getUser().getName(); 
 	}
-	
+
 	public String getEmail() { 
 		return sesion.getUser().getEmail(); 
 	}
@@ -83,7 +81,5 @@ public class ProfileBean {
 	public void setNewPassword2(String newPassword2) {
 		this.newPassword2 = newPassword2;
 	}
-	
-	
-	
+
 }

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core" xmlns:p="primefaces"
+	xmlns:ui="jakarta.faces.facelets">
+<f:view>
+	<h:head>
+		<title>Market26 - Query Sales Status</title>
+		<h:outputStylesheet library="css" name="style.css" />
+	</h:head>
+	<h:body>
+		<h:form id="searchForm">
+			<h1>Produktuak bilatu egoeraren arabera</h1>
+
+			<h:panelGroup layout="block" styleClass="bilaketa">
+				<h:selectOneMenu id="egoera" value="#{querySales.bilEgoera}">
+					<f:selectItems value="#{querySales.egoerak}" />
+				</h:selectOneMenu>
+				<h:commandButton value="Search" action="#{querySales.searchByEgoera}">
+					<f:ajax execute="@form" render="results" />
+				</h:commandButton>
+			</h:panelGroup>
+
+			<h:panelGroup id="results" layout="block" styleClass="emaitzak">
+				<h:outputText value="Products" styleClass="azpititulua"
+					rendered="#{not querySales.searched or not empty querySales.sales}" />
+				<h:outputText value="No products found" styleClass="azpititulua"
+					rendered="#{querySales.searched and empty querySales.sales}" />
+
+				<h:dataTable id="salesTable" value="#{querySales.sales}" var="sale"
+					rendered="#{not empty querySales.sales}">
+					<h:column>
+						<f:facet name="header">Title</f:facet>
+						<h:outputText value="#{sale.title}" />
+					</h:column>
+					<h:column>
+						<f:facet name="header">Price</f:facet>
+						<h:outputText value="#{sale.price}" />
+					</h:column>
+					<h:column>
+						<f:facet name="header">Publication date</f:facet>
+						<h:outputText value="#{sale.publicationDate}">
+							<f:convertDateTime pattern="dd-MM-yyyy" timeZone="Europe/Madrid" />
+						</h:outputText>
+					</h:column>
+					<h:column>
+						<f:facet name="header">Details</f:facet>
+						<h:commandButton value="Ikusi" styleClass="txikia"
+							action="#{querySales.ikusi(sale)}" />
+					</h:column>
+				</h:dataTable>
+			</h:panelGroup>
+
+			<h:panelGroup>
+				<h:commandButton value="Atzera" action="hasiera" immediate="true" />
+			</h:panelGroup>
+
+		</h:form>
+	</h:body>
+</f:view>
+</html>

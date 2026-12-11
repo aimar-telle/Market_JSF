@@ -66,7 +66,11 @@ public class BLFacadeImplementation  implements BLFacade {
 		List<Sale>  rides=dbManager.getMySales(desc,email);
 		return rides;
 	}
-
+	
+	public List<Sale> getSalesEgoera(String desc, Date pubDate, String email, String egoera) {
+		List<Sale>  rides=dbManager.getSalesEgoera(desc,pubDate,email,egoera);
+		return rides;
+	}
 	
 	/**
 	 * {@inheritDoc}
@@ -119,6 +123,7 @@ public class BLFacadeImplementation  implements BLFacade {
 	public boolean changePassword(String email, String oldPassword, String newPassword) {
 		return dbManager.changePassword(email, oldPassword, newPassword);
 	}
+	
 
 }
 

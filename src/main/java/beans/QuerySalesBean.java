@@ -38,6 +38,8 @@ public class QuerySalesBean implements Serializable{
 	private String irudia;
 	private List<String> egoerak = new ArrayList<String>(Arrays.asList("Berria","Oso Ona","Egokia","Oso zaharra"));
 	
+	private String bilEgoera = "";
+	
 	private String reportReason;
 	private int reportCount;
 	
@@ -62,6 +64,22 @@ public class QuerySalesBean implements Serializable{
 		
 		sales = facadeBL.getPublishedSales(searchText, today, useremail);
 		searched = true;
+		this.atzera="QuerySales?faces-redirect=true";
+	}
+	
+	public void searchByEgoera() {
+		Date today = UtilDate.trim(new Date());
+		
+		Seller currentseller = sesion.getUser();
+		String useremail = "";
+		if (currentseller != null) {
+			useremail = currentseller.getEmail();
+		}
+		
+		sales = facadeBL.getSalesEgoera(searchText, today, useremail, bilEgoera);
+		searched = true;
+		this.atzera="EskaintzakBilatuEgoera?faces-redirect=true";
+
 	}
 
 	public String getSearchText() { return searchText; }
@@ -108,6 +126,30 @@ public class QuerySalesBean implements Serializable{
 	
 	public void setAtzera(String atzera) { this.atzera = atzera; }
 
+	
+	
+	public List<String> getEgoerak() {
+		return egoerak;
+	}
+
+
+	public void setEgoerak(List<String> egoerak) {
+		this.egoerak = egoerak;
+	}
+	
+	
+
+
+	public String getBilEgoera() {
+		return bilEgoera;
+	}
+
+
+	public void setBilEgoera(String bilEgoera) {
+		this.bilEgoera = bilEgoera;
+	}
+
+
 	public String getSelectedEgoera() {
 		if (selected == null) return "";
 		int status = selected.getStatus();
@@ -116,7 +158,6 @@ public class QuerySalesBean implements Serializable{
 	}
 
 	public String ikusi(Sale sale) {
-		this.atzera = "QuerySales?faces-redirect=true";
 		this.selected=sale;
 		this.irudia=kargatuIrudia(sale);
 		reportCount = facadeBL.countReports(sale.getSaleNumber());

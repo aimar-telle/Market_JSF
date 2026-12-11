@@ -13,7 +13,7 @@ public class Report {
 	@Id 
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer reportId;
-	
+		
 	private String reason;
 	private Date date;
 	

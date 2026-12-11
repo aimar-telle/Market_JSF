@@ -55,7 +55,8 @@ public interface BLFacade  {
 
 	public List<Sale> getMySales(String desc, String email);
 	
-
+	public List<Sale> getSalesEgoera(String desc, Date pubDate, String email, String egoera);
+	
 	/**
 	 * This method calls the data access to initialize the database with some sellers and products.
 	 * It is only invoked  when the option "initialize" is declared in the tag dataBaseOpenMode of resources/config.xml file

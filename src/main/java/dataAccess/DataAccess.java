@@ -4,6 +4,8 @@ import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 
@@ -210,6 +212,31 @@ public class DataAccess  {
 
 			query.setParameter(1, "%" + desc + "%");
 			query.setParameter(2, email);
+
+			return query.getResultList();
+
+		} finally {
+			em.close();
+		}
+	}
+	
+	public List<Sale> getSalesEgoera(String desc, Date pubDate, String email, String egoera){
+		System.out.println(">> DataAccess: getPublishedSales=> desc= " + desc);
+
+		EntityManager em = JPAUtil.getEntityManager();
+
+		List<String> egoerak = new ArrayList<String>(Arrays.asList("Berria","Oso Ona","Egokia","Oso zaharra"));
+
+		
+		int numEgoera = egoerak.indexOf(egoera);
+		
+		try {
+
+			TypedQuery<Sale> query = em.createQuery("SELECT s FROM Sale s WHERE s.title LIKE ?1 AND s.pubDate <= ?2 AND s.seller.email <> ?3 AND s.status = ?4", Sale.class);
+			query.setParameter(1, "%" + desc + "%");
+			query.setParameter(2, pubDate);
+			query.setParameter(3, email);
+			query.setParameter(4, numEgoera);
 
 			return query.getResultList();
 
