@@ -18,6 +18,7 @@ import exceptions.SaleAlreadyExistException;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
+import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 
@@ -37,8 +38,10 @@ public class CreateSaleBean implements Serializable {
 
 	private List<String> egoerak = new ArrayList<String>(Arrays.asList("Berria","Oso Ona","Egokia","Oso zaharra"));
 
-	private String sellerMail = "seller1@gmail.com";
+	private String sellerMail = "";
 
+	@Inject private SesionBean sesion;
+	
 	public CreateSaleBean() {
 		facadeBL = FacadeBean.getBusinessLogic();
 		data = new Date();
@@ -48,6 +51,16 @@ public class CreateSaleBean implements Serializable {
 	public String sortuEskaintza() {
 		try {
 
+			FacesContext ctx = FacesContext.getCurrentInstance();
+			
+			if (!sesion.isLogued()) {
+				ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR,
+						"Saioa hasi behar duzu eskaintza bat sortzeko", null));
+				return null;
+			}
+			
+			String sellerMail = sesion.getUser().getEmail();
+			
 			File img = null;
 			if (argazkia != null && argazkia.getSize() > 0) {
 				img = File.createTempFile("argazkia_", "_" + argazkia.getSubmittedFileName());
@@ -69,7 +82,6 @@ public class CreateSaleBean implements Serializable {
 					);
 
 			garbitu();
-			FacesContext ctx = FacesContext.getCurrentInstance();
 			ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO,"Eskaintza ondo sortu da", null));
 			ctx.getExternalContext().getFlash().setKeepMessages(true);
 			return "hasiera";
